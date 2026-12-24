@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planejador de renda anual CLT</title>
+  <meta name="description" content="Veja mês a mês o salário líquido, o 13º, as férias e o FGTS.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page-content">
+    <section class="tool-section">
+      <div class="tool-card">
+        <h1>Quanto você recebe de verdade em cada mês do ano?</h1>
+        <p class="tool-lead">Informe o salário e o mês das férias. Veja mês a mês o líquido, o 13º, as férias e o FGTS.</p>
+        <form id="paForm" class="cc-campos" novalidate onsubmit="return false">
+          <label class="cc-label" for="paBruto">Salário bruto mensal (R$)</label>
+          <input id="paBruto" class="tool-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 4.000,00">
+          <label class="cc-label" for="paDependentes">Dependentes (para o imposto de renda)</label>
+          <input id="paDependentes" class="tool-input" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex.: 0">
+          <label class="cc-label" for="paOutros">Outros descontos fixos por mês (R$, opcional)</label>
+          <input id="paOutros" class="tool-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Vale-transporte, plano de saúde... Ex.: 150,00">
+          <label class="cc-label" for="paMesFerias">Em que mês você tira férias?</label>
+          <select id="paMesFerias" class="tool-input">
+            <option value="0">Não incluir férias</option>
+            <option value="1">Janeiro</option><option value="2">Fevereiro</option><option value="3">Março</option>
+            <option value="4">Abril</option><option value="5">Maio</option><option value="6">Junho</option>
+            <option value="7">Julho</option><option value="8">Agosto</option><option value="9">Setembro</option>
+            <option value="10">Outubro</option><option value="11">Novembro</option><option value="12">Dezembro</option>
+          </select>
+          <label class="cc-checkbox"><input id="paAbono" type="checkbox"> Vender 10 dias de férias (abono pecuniário)</label>
+          <label class="cc-label" for="paMesAumento">Vai ter aumento de salário no ano?</label>
+          <select id="paMesAumento" class="tool-input">
+            <option value="0">Sem aumento</option>
+            <option value="1">A partir de janeiro</option><option value="2">A partir de fevereiro</option><option value="3">A partir de março</option>
+            <option value="4">A partir de abril</option><option value="5">A partir de maio</option><option value="6">A partir de junho</option>
+            <option value="7">A partir de julho</option><option value="8">A partir de agosto</option><option value="9">A partir de setembro</option>
+            <option value="10">A partir de outubro</option><option value="11">A partir de novembro</option><option value="12">A partir de dezembro</option>
+          </select>
+          <label class="cc-label" for="paPctAumento">Aumento (%)</label>
+          <input id="paPctAumento" class="tool-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 8">
+        </form>
+        <div class="cc-exemplos">
+          <span>Testar com um exemplo:</span>
+          <button type="button" class="cc-chip" data-exemplo="3500|0|7|0|0">R$ 3.500, férias em julho</button>
+          <button type="button" class="cc-chip" data-exemplo="5000|1|12|3|8">R$ 5.000, 1 dependente, aumento de 8% em março</button>
+          <button type="button" class="cc-chip" data-exemplo="8000|0|1|0|0">R$ 8.000, férias em janeiro</button>
+        </div>
+        <div class="tool-buttons-row">
+          <button id="paCalcular" type="button" class="tool-btn">Montar meu ano</button>
+        </div>
+        <p id="avisoCalc" class="aviso" role="status" hidden></p>
+        <div id="paResultado" class="cc-resultado" role="region" aria-live="polite" hidden>
+          <p class="cc-nota">Total que cai na sua conta no ano</p>
+          <p id="paTotalLiquido" class="cc-taxa"></p>
+          <ul class="cc-lista">
+            <li class="cc-linha"><span>Média por mês</span><strong id="paMedia"></strong></li>
+            <li class="cc-linha"><span>Do total pago pela empresa, chega no bolso</span><strong id="paPct"></strong></li>
+            <li class="cc-linha"><span>13º e férias (já líquidos)</span><strong id="paExtras"></strong></li>
+            <li class="cc-linha"><span>FGTS depositado na sua conta (não vai para o bolso)</span><strong id="paFgts"></strong></li>
+          </ul>
+          <h2 class="pa-subtitulo">Mês a mês</h2>
+          <div class="pa-tabela-wrap">
+            <table class="pa-tabela">
+              <caption class="sr-only">Quanto você recebe em cada mês do ano</caption>
+              <thead><tr><th scope="col">Mês</th><th scope="col">Salário líquido</th><th scope="col">13º e férias</th><th scope="col">Você recebe</th></tr></thead>
+              <tbody id="paTabelaCorpo"></tbody>
+            </table>
+          </div>
+          <h2 class="pa-subtitulo">Como ficaram as férias</h2>
+          <ul id="paFeriasDetalhe" class="cc-lista"></ul>
+          <h2 class="pa-subtitulo">Como ficou o 13º</h2>
+          <ul id="paDecimoDetalhe" class="cc-lista"></ul>
+          <div class="cc-acoes"><button id="paCompartilhar" type="button" class="tool-btn-outline">Compartilhar resultado</button></div></div>
+          <p class="cc-aviso-legal">Estimativa educacional. Não inclui horas extras, adicionais, comissões, participação nos lucros nem regras de convenção coletiva. Férias e 13º são calculados como rendimentos separados, com INSS e imposto de renda pela tabela mensal; o 13º usa o salário de dezembro; as férias começam no primeiro dia do mês escolhido. Confira sempre com o seu holerite.</p>
+        </div>
+        <p class="nota">A conta roda no seu navegador e nada do que você digita é enviado.</p>
+      </div>
+    </section>
+  </main>
+  <script src="tabelas-clt.js"></script>
+  <script src="numeros-br.js"></script>
+  <script src="salario-calculo.js"></script>
+  <script src="planejador-calculo.js"></script>
+  <script src="planejador-anual.js"></script>
+</body>
+</html>

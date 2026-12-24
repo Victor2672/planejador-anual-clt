@@ -1,0 +1,370 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #0d0d0d; color: #e4e4e7; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.6; }
+:focus-visible { outline: 2px solid #4ade80; outline-offset: 2px; }
+[hidden] { display: none !important; }
+:root {
+  --tool-card-bg: #161616;
+  --tool-border: rgba(255,255,255,0.08);
+  --tool-input-bg: #0d0d0d;
+  --tool-text: #e4e4e7;
+  --tool-muted: #a1a1aa;
+  --tool-accent: #16a34a;
+  --tool-accent-hover: #15803d;
+  --tool-result-bg: rgba(22,163,74,0.08);
+  --tool-result-border: rgba(22,163,74,0.22);
+}
+
+.tool-section {
+  padding: 60px 20px 90px;
+}
+
+.tool-card {
+  max-width: 600px;
+  margin: 0 auto;
+  background: var(--tool-card-bg);
+  border: 1px solid var(--tool-border);
+  border-radius: 16px;
+  padding: 32px 28px;
+  text-align: center;
+}
+
+.tool-card h1 {
+  font-size: 1.6rem;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.tool-lead {
+  color: var(--tool-muted);
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+}
+
+/* =========================
+   CAMPOS
+========================= */
+
+.tool-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+.tool-field label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--tool-muted);
+}
+
+.tool-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--tool-border);
+  background: var(--tool-input-bg);
+  color: var(--tool-text);
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: border-color 0.2s ease;
+}
+
+.tool-input:focus {
+  outline: none;
+  border-color: var(--tool-accent);
+}
+
+.tool-input::placeholder {
+  color: var(--tool-muted);
+}
+
+/* select precisa de um pouco mais de padding à direita pra não colar na seta nativa */
+select.tool-input {
+  padding-right: 30px;
+}
+
+/* =========================
+   BOTÃO DE AÇÃO
+========================= */
+
+.tool-btn {
+  padding: 13px 20px;
+  border: none;
+  border-radius: 8px;
+  background: var(--tool-accent);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.tool-btn:hover { background: var(--tool-accent-hover); }
+.tool-btn:active { transform: scale(0.98); }
+
+/* =========================
+   RESULTADO
+========================= */
+
+.tool-result {
+  margin-top: 22px;
+  padding: 18px 18px;
+  border-radius: 12px;
+  background: var(--tool-result-bg);
+  border: 1px solid var(--tool-result-border);
+  text-align: left;
+}
+
+.tool-result p {
+  color: var(--tool-text);
+  font-size: 0.92rem;
+  margin: 6px 0;
+}
+
+.tool-result strong,
+.tool-result span:not(.tool-result-label) {
+  color: var(--tool-accent);
+  font-weight: 700;
+}
+
+.tool-result h2 {
+  font-size: 1.25rem;
+  color: #ffffff;
+  margin: 10px 0 4px;
+}
+
+.tool-result:empty { display: none; }
+
+/* =========================
+   BOTÃO SECUNDÁRIO (outline)
+========================= */
+
+.tool-btn-outline {
+  padding: 13px 20px;
+  border: 1px solid var(--tool-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--tool-text);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.tool-btn-outline:hover {
+  border-color: var(--tool-accent);
+  color: var(--tool-accent);
+}
+
+/* Linha com vários botões lado a lado (ex.: Iniciar/Pausar/Resetar) */
+.tool-buttons-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.tool-buttons-row .tool-btn,
+.tool-buttons-row .tool-btn-outline {
+  flex: 1;
+  min-width: 90px;
+}
+
+/* =========================
+   CHECKBOX / RANGE
+   accent-color já tinge nativamente o thumb/trilho/marca de check em
+   todos os browsers modernos — sem precisar recriar aparência manual.
+========================= */
+
+.tool-card input[type="checkbox"],
+.tool-card input[type="radio"] {
+  accent-color: var(--tool-accent);
+  width: 16px;
+  height: 16px;
+}
+
+.tool-card input[type="range"].tool-input {
+  padding: 0;
+  border: none;
+  background: transparent;
+  accent-color: var(--tool-accent);
+  height: 20px;
+}
+
+.tool-checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  text-align: left;
+}
+
+.tool-checkbox-group label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: var(--tool-text);
+}
+
+.tool-range-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.85rem;
+  color: var(--tool-muted);
+  font-weight: 600;
+}
+
+.tool-range-row span {
+  color: var(--tool-accent);
+  font-weight: 700;
+}
+
+/* =========================
+   TELAS PEQUENAS
+========================= */
+
+@media (max-width: 480px) {
+  .tool-section { padding: 40px 16px 70px; }
+  .tool-card { padding: 24px 18px; border-radius: 14px; }
+  .tool-card h1 { font-size: 1.3rem; }
+}
+
+.cc-campos {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.cc-label {
+  margin: 14px 0 6px;
+  font-size: 0.85rem;
+  color: #a1a1aa;
+}
+
+.cc-checkbox {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 14px 0 0;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: #d4d4d8;
+  cursor: pointer;
+}
+
+.cc-checkbox input {
+  margin-top: 3px;
+}
+
+.cc-exemplos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 14px 0 0;
+  font-size: 0.85rem;
+  color: #a1a1aa;
+}
+
+.cc-chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: transparent;
+  color: #d4d4d8;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.cc-chip:hover,
+.cc-chip:focus-visible {
+  border-color: #22c55e;
+  color: #fff;
+}
+
+.cc-resultado {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  text-align: left;
+}
+
+.cc-taxa {
+  margin: 0 0 6px;
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #f4f4f5;
+}
+
+.cc-resultado[data-nivel="ok"] .cc-taxa { color: #86efac; }
+
+.cc-resultado[data-nivel="baixo"] .cc-taxa { color: #fde047; }
+
+.cc-resultado[data-nivel="medio"] .cc-taxa { color: #fdba74; }
+
+.cc-resultado[data-nivel="alto"] .cc-taxa { color: #fca5a5; }
+
+.cc-lista {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cc-linha {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 0.92rem;
+  color: #c4c4cc;
+}
+
+.cc-linha strong {
+  color: #f4f4f5;
+  text-align: right;
+}
+
+.cc-nota {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  color: #94949e;
+}
+
+.cc-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.cc-aviso-legal {
+  margin: 14px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #94949e;
+}
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+.pa-subtitulo { margin: 22px 0 8px; font-size: 1.05rem; }
+
+.pa-tabela-wrap { overflow-x: auto; margin: 0 -4px; padding: 0 4px; }
+
+.pa-tabela { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 460px; }
+.pa-tabela th, .pa-tabela td { padding: 8px 6px; text-align: right; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+.pa-tabela thead th { font-size: 0.78rem; opacity: 0.75; font-weight: 600; }
+.pa-tabela tbody th { text-align: left; font-weight: 500; }
+.pa-tabela thead th:first-child { text-align: left; }
+.pa-tabela td:nth-child(3) { text-align: left; font-size: 0.82rem; opacity: 0.9; }
+.pa-tabela .pa-total { font-weight: 700; color: #4ade80; }
+.pa-tabela tr.pa-destaque { background: rgba(22, 163, 74, 0.08); }
+
+@media (max-width: 520px) {
+  .pa-tabela { font-size: 0.82rem; }
+}
+.nota { margin: 14px 0 0; font-size: 0.85rem; color: #94949e; }
+.aviso { margin: 10px 0 0; font-size: 0.85rem; color: #fca5a5; }

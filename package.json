@@ -1,0 +1,5 @@
+{
+  "name": "planejador-anual-clt",
+  "private": true,
+  "scripts": { "test": "node --test" }
+}
